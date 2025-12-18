@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Défi Devine !</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="game-container">
+    <header>
+        <div class="title-container">
+            <h1 id="title"><i class="fas fa-terminal"></i> Défi Devine !</h1>
+            <p id="subtitle">Devinez le Nombre Mystère [Interface 1.0]</p>
+        </div>
+        <div class="header-stats">
+            <div class="stat-box">
+                <span class="stat-label">SESSION</span>
+                <span class="stat-value" id="session-number">001</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">VERSION</span>
+                <span class="stat-value">1.0.7</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Game Stats Panel -->
+        <section class="stats-panel">
+            <div class="stat-card player-stat">
+                <h3><i class="fas fa-user"></i> JOUEUR</h3>
+                <div class="stat-content">
+                    <div class="stat-item">
+                        <span class="stat-name">TENTATIVES</span>
+                        <span class="stat-value-large" id="playerAttemptsCount">5</span>
+                        <span class="stat-max">/5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">SCORE</span>
+                        <span class="stat-value-large" id="playerScore">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="secret-display">
+                <div class="secret-label">NOMBRE MYSTÈRE</div>
+                <div class="secret-value" id="secret-display">?</div>
+                <div class="secret-range">[1-10]</div>
+            </div>
+
+            <div class="stat-card bot-stat">
+                <h3><i class="fas fa-robot"></i> BOT</h3>
+                <div class="stat-content">
+                    <div class="stat-item">
+                        <span class="stat-name">TENTATIVES</span>
+                        <span class="stat-value-large" id="botAttemptsCount">5</span>
+                        <span class="stat-max">/5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-name">SCORE</span>
+                        <span class="stat-value-large" id="botScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Player Input Area -->
+        <section id="player-section">
+            <h2><i class="fas fa-keyboard"></i> VOTRE TENTATIVE</h2>
+            <div class="input-group">
+                <input type="number" id="guessInput" min="1" max="10" placeholder="Entrez 1-10">
+                <button id="submitGuessBtn">
+                    <i class="fas fa-paper-plane"></i> VALIDER L'INTRUSION
+                </button>
+            </div>
+            <div class="number-grid">
+                <button class="num-btn" data-number="1">1</button>
+                <button class="num-btn" data-number="2">2</button>
+                <button class="num-btn" data-number="3">3</button>
+                <button class="num-btn" data-number="4">4</button>
+                <button class="num-btn" data-number="5">5</button>
+                <button class="num-btn" data-number="6">6</button>
+                <button class="num-btn" data-number="7">7</button>
+                <button class="num-btn" data-number="8">8</button>
+                <button class="num-btn" data-number="9">9</button>
+                <button class="num-btn" data-number="10">10</button>
+            </div>
+        </section>
+
+        <!-- Feedback Console -->
+        <section id="feedback-console">
+            <div class="console-header">
+                <h2><i class="fas fa-desktop"></i> CONSOLE DE TRAITEMENT</h2>
+                <button id="clearConsoleBtn" class="icon-btn">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div id="messageLog">
+                <p class="system-msg">
+                    <i class="fas fa-microchip"></i> Initialisation du système. Définir le nombre mystère (SECRET). [STATUT: EN ATTENTE]
+                </p>
+            </div>
+        </section>
+
+        <!-- Bot Status (Displayed only when relevant) -->
+        <section id="bot-status" class="hidden">
+            <h2><i class="fas fa-robot"></i> STATUT BOT</h2>
+            <div class="bot-info">
+                <div class="info-item">
+                    <span class="info-label">Tentative actuelle:</span>
+                    <span class="info-value" id="botGuessDisplay">N/A</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Algorithme:</span>
+                    <span class="info-value">BinarySearch v2.1</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="controls">
+            <button id="newGameBtn" class="hidden control-btn">
+                <i class="fas fa-redo"></i> NOUVELLE MANCHE
+            </button>
+            <button id="simulationBtn" class="control-btn">
+                <i class="fas fa-play-circle"></i> LANCER LA SIMULATION
+            </button>
+            <button id="rulesBtn" class="control-btn">
+                <i class="fas fa-book"></i> RÈGLES DU JEU
+            </button>
+        </div>
+        <div class="footer-info">
+            <p><i class="fas fa-code"></i>Défi Devine !/ by TITA OSSIN CHRIST</p>
+        </div>
+    </footer>
+</div>
+
+<!-- Modal pour les règles -->
+<div id="rulesModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>
+                <i class="fas fa-book"></i> RÈGLES DU JEU Défi Devine !
+            </h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="rule-section">
+                <h3><i class="fas fa-crosshairs"></i> OBJECTIF</h3>
+                <p>Deviner le nombre mystère généré aléatoirement entre 1 et 10 avant le bot.</p>
+            </div>
+            <div class="rule-section">
+                <h3><i class="fas fa-user"></i> TOUR DU JOUEUR</h3>
+                <p>Vous avez cinq tentatives par manche pour trouver le nombre mystère.</p>
+                <p>Après chaque tentative incorrecte, le système fournit un indice : "PLUS HAUT" ou "PLUS BAS".</p>
+            </div>
+            <div class="rule-section">
+                <h3><i class="fas fa-robot"></i> TOUR DU BOT</h3>
+                <p>Le bot a également cinq tentatives par manche.</p>
+                <p>Il utilise un algorithme de recherche binaire pour optimiser ses tentatives.</p>
+            </div>
+            <div class="rule-section">
+                <h3><i class="fas fa-trophy"></i> VICTOIRE</h3>
+                <p>Le premier à deviner le nombre mystère remporte la manche.</p>
+                <p>En cas d'égalité (les deux devinent en même temps), la manche est rejouée.</p>
+            </div>
+            <div class="rule-section">
+                <h3><i class="fas fa-gamepad"></i> SIMULATION</h3>
+                <p>Cliquez sur "LANCER LA SIMULATION" pour voir une démonstration du jeu avec le nombre mystère 7.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
